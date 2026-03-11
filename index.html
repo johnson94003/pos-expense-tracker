@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POS 群體記帳系統</title>
+    <!-- Use Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-cash-register"></i>
+                <span>POS Tracker</span>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-target="dashboard"><i class="fa-solid fa-chart-pie"></i> 總覽</button>
+                <button class="nav-btn" data-target="expense"><i class="fa-solid fa-utensils"></i> 記帳</button>
+                <button class="nav-btn" data-target="topup"><i class="fa-solid fa-wallet"></i> 儲值</button>
+                <button class="nav-btn" data-target="history"><i class="fa-solid fa-clock-rotate-left"></i> 明細</button>
+                <button class="nav-btn" data-target="members"><i class="fa-solid fa-users"></i> 成員</button>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard View -->
+            <section id="dashboard" class="view active">
+                <header class="view-header">
+                    <h1>儀表板總覽</h1>
+                    <p class="subtitle">隨時掌握公積金與成員餘額狀況</p>
+                </header>
+
+                <div class="stats-cards">
+                    <div class="stat-card primary-gradient glass-panel">
+                        <div class="stat-icon"><i class="fa-solid fa-vault"></i></div>
+                        <div class="stat-info">
+                            <h3>公積金總餘額</h3>
+                            <h2 id="total-pool-balance">NT$ 0</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-title-wrapper mt-4">
+                    <h2 class="section-title">成員狀態</h2>
+                    <span class="badge" id="member-count-badge">0 人</span>
+                </div>
+
+                <div class="member-grid" id="member-dashboard-grid">
+                    <!-- Member cards will be injected here -->
+                </div>
+            </section>
+
+            <!-- Expense View -->
+            <section id="expense" class="view">
+                <header class="view-header">
+                    <h1>新增消費結帳</h1>
+                    <p class="subtitle">為每位參與者輸入各自的消費金額</p>
+                </header>
+                <div class="card-container glass-panel form-panel">
+                    <div class="form-group mb-3">
+                        <label for="expense-title">消費名稱 (選填)</label>
+                        <input type="text" id="expense-title" class="form-control" placeholder="例如：晚餐 - 鼎泰豐">
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label>參與成員與各自金額</label>
+                        <div class="member-expense-list" id="expense-members-list">
+                            <!-- Member inputs will be injected here -->
+                        </div>
+                    </div>
+
+                    <div class="total-preview-card mt-3">
+                        <div class="preview-text">本次總消費</div>
+                        <div class="preview-amount" id="expense-total-preview">NT$ 0</div>
+                    </div>
+
+                    <button class="btn btn-primary btn-large btn-block mt-4" id="btn-submit-expense">
+                        <i class="fa-solid fa-check-circle"></i> 確認結帳並扣款
+                    </button>
+                </div>
+            </section>
+
+            <!-- Top up View -->
+            <section id="topup" class="view">
+                <header class="view-header">
+                    <h1>成員儲值</h1>
+                    <p class="subtitle">將資金存入公積金帳戶</p>
+                </header>
+                <div class="card-container glass-panel form-panel">
+                    <div class="form-group mb-3">
+                        <label for="topup-member-select">選擇儲值成員</label>
+                        <select id="topup-member-select" class="form-control">
+                            <!-- Options injected -->
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label for="topup-amount">儲值金額</label>
+                        <div class="numpad-input-wrapper">
+                            <span class="currency-symbol">NT$</span>
+                            <input type="number" id="topup-amount" class="form-control amount-input" placeholder="0"
+                                min="1">
+                        </div>
+                    </div>
+
+                    <label class="mb-2 block">快速輸入</label>
+                    <div class="quick-amounts mb-4">
+                        <button class="btn btn-outline quick-amount-btn" data-amount="100">+100</button>
+                        <button class="btn btn-outline quick-amount-btn" data-amount="500">+500</button>
+                        <button class="btn btn-outline quick-amount-btn" data-amount="1000">+1000</button>
+                        <button class="btn btn-outline quick-amount-btn" data-amount="2000">+2000</button>
+                    </div>
+
+                    <button class="btn btn-success btn-large btn-block" id="btn-submit-topup">
+                        <i class="fa-solid fa-coins"></i> 確認儲值
+                    </button>
+                </div>
+            </section>
+
+            <!-- History View -->
+            <section id="history" class="view">
+                <header class="view-header">
+                    <h1>交易明細</h1>
+                    <p class="subtitle">所有歷史收支紀錄</p>
+                </header>
+                <div class="card-container glass-panel no-padding">
+                    <div class="history-list-wrapper">
+                        <ul class="history-list" id="history-list">
+                            <!-- History items -->
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Members View -->
+            <section id="members" class="view">
+                <header class="view-header">
+                    <h1>成員管理</h1>
+                    <p class="subtitle">新增或移除群組成員</p>
+                </header>
+                <div class="card-container glass-panel form-panel mb-4">
+                    <div class="form-group">
+                        <label for="new-member-name">新增成員</label>
+                        <div class="input-group">
+                            <input type="text" id="new-member-name" class="form-control" placeholder="輸入成員名稱">
+                            <button class="btn btn-primary" id="btn-add-member">新增</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-container glass-panel no-padding">
+                    <ul class="member-manage-list" id="member-manage-list">
+                        <!-- Manage items -->
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
